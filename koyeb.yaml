@@ -1,0 +1,38 @@
+# Koyeb Deployment Manifest
+# This file defines the service and environment for Koyeb.
+# Use 'koyeb service push' or point Koyeb to your GitHub repo.
+
+name: freqtrade-ultra-scalp
+services:
+  - name: bot
+    instance_type: micro
+    regions:
+      - par
+    ports:
+      - port: 8082
+        protocol: http
+    docker:
+      command: freqtrade
+      args:
+        - trade
+        - --config
+        - user_data/config_quickprofit.json
+        - --strategy
+        - QuickProfit1Pct
+    env:
+      - key: FREQTRADE__EXCHANGE__NAME
+        value: binance
+      - key: FREQTRADE__EXCHANGE__KEY
+        # Set this in the Koyeb UI as a secret
+        value: ""
+      - key: FREQTRADE__EXCHANGE__SECRET
+        # Set this in the Koyeb UI as a secret
+        value: ""
+      - key: FREQTRADE__TELEGRAM__ENABLED
+        value: "true"
+      - key: FREQTRADE__TELEGRAM__TOKEN
+        # Set this in the Koyeb UI as a secret
+        value: ""
+      - key: FREQTRADE__TELEGRAM__CHAT_ID
+        # Set this in the Koyeb UI as a secret
+        value: ""
